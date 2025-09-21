@@ -315,6 +315,11 @@ app.get("/api/sales", async (req, res, next) => {
 });
 
 // جلب تفاصيل عملية بيع
+
+app.get("/test", async (req, res, next) => {
+  res.json({ success: true, time: new Date().toISOString() });
+});
+
 app.get("/api/sales/:id", async (req, res, next) => {
   try {
     const sale = await Sale.findOne({ id: req.params.id }).lean();
@@ -657,12 +662,32 @@ app.patch('/api/settings', async (req, res) => {
 });
 
 
-app.get('/api/settings/addFirst', async (req, res) => {
-await Setting.insertMany([
-  { route: '/reports', name: 'صفحة التقارير', password: '' }
+app.get('/api/settings/init', async (req, res) => {
+try {
+  await Setting.insertMany([
+  { route: '/reports', name: 'صفحة الإحصائيات', password: '' },
+  { route: '/profits', name: 'صفحة الأرباح', password: '' },
+  { route: '/settings', name: 'صفحة الإعدادات', password: '' },
+  { route: '/statements', name: 'صفحة الإحصائيات', password: '' }
 ]);
 res.json({ success: true });
+} catch (err) {
+  console.error('خطأ في تهيئة الإعدادات:', err);
+  res.status(500).json({ message: 'خطأ في السيرفر' });
+}
 });
+
+
+
+
+// app.use(express.static(path.join(__dirname, 'dist')));
+
+// // أي مسار غير API يرجع index.html
+// app.get('*', (req, res) => {
+//   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+// });
+
+
 
 
 // معالجة أخطاء بسيطة
