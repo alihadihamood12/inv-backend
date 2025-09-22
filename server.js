@@ -23,7 +23,7 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(fileUpload());
 app.use(express.static(path.join(__dirname, "public"))); // للخطوط والصور
 app.use(cors({
-  origin: 'http://localhost:5173', // رابط مشروع Vue
+  origin: 'https://inventory-sys-demo.netlify.app', // رابط مشروع Vue
   methods: ['GET','POST','PUT','DELETE','PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
